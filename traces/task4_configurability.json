@@ -1,0 +1,33 @@
+{
+    "task": "task4_configurability",
+    "timestamp": "2026-12-12T13:53:28.326110+00:00",
+    "status": "passed",
+    "examples": [
+        {
+            "example": "concise_response",
+            "configuration": {
+                "response_style": "concise",
+                "max_output_chars": 1000
+            },
+            "response_style": "concise",
+            "max_output_chars": 1000,
+            "answer": "**LCEL (LangChain Expression Language)** is a declarative way to chain LangChain components (like prompts, models, and output parsers) together into unified execution pipelines.\n\n### How it Works\nLCEL standardizes components around the `Runnable` interface, meaning every component supports standard invocation methods like `.invoke()`, `.batch()`, and `.stream()`. LCEL automatically handles passing the output of one component as the input to the next.\n\n### Why the Pipe Operator (`|`) is Useful\nThe pipe operator (borrowed from Unix shell piping) is useful because it makes syntax:\n* **Intuitive & Readable:** Data flows naturally from left to right.\n* **Concise:** It replaces verbose boilerplate code with a single line.\n* **Feature-Rich:** Chained components automatically gain asynchronous support, streaming, batching, and parallel execution without extra code. \n\n**Example:**\n```python\nchain = prompt | model | parser\nchain.invoke({\"topic\": \"AI\"})\n```",
+            "answer_length": 960,
+            "latency_ms": 1328.03,
+            "status": "passed"
+        },
+        {
+            "example": "detailed_response",
+            "configuration": {
+                "response_style": "detailed",
+                "max_output_chars": 3000
+            },
+            "response_style": "detailed",
+            "max_output_chars": 3000,
+            "answer": "**LCEL (LangChain Expression Language)** is a declarative way to build complex chains and workflows in LangChain. Introduced to standardize how components are connected, LCEL makes it easy to go from a simple prompt-and-model setup to production-grade applications that include streaming, batching, parallelization, and fallbacks.\n\nAt the heart of LCEL is the **pipe operator (`|`)**, which borrows a concept from Unix shell scripting to make data flow intuitively from one component to the next.\n\nHere is a detailed breakdown of how LCEL works, why the pipe operator is useful, and practical examples of its power.\n\n---\n\n### 1. How LCEL Works Under the Hood\n\nIn LCEL, almost every component\u2014prompts, language models, output parsers, retrievers, and even custom functions\u2014inherits from a standard interface called **`Runnable`**. \n\nBecause they all share the same interface, they can be easily chained together. Every `Runnable` implements a core set of methods:\n*   **`.invoke()`**: Takes a single input and returns an output.\n*   **`.stream()`**: Streams the output back in chunks (great for LLM generation).\n*   **`.batch()`**: Processes a list of inputs in parallel.\n*   **`.ainvoke()` / `.astream()` / `.abatched()`**: Asynchronous equivalents.\n\nWhen you connect Runables using the pipe operator, LCEL automatically passes the output of one component as the input to the next. Behind the scenes, it manages data formatting, input/output typing, and execution flow.\n\n---\n\n### 2. Why the Pipe Operator (`|`) is Useful\n\nBefore LCEL, LangChain used syntax like `Chain(prompt=..., llm=...)` or `SequentialChain`, which often felt rigid, verbose, and like a \"black box\" that was hard to debug or customize. \n\nThe pipe operator (`|`) transforms how you write AI code for several reasons:\n\n#### A. Readability and Mental Model\nIt mirrors natural language and data flow: **\"Take this input, *pipe* it into the prompt, *pipe* the result into the LLM, and *pipe* that into the parser.\"**\n```python\n# Reads like a sentence:\nchain = prompt | model | output_parser\n```\n\n#### B. Component Modularity\nBecause every step is just a standard `Runnable`, you can swap out components instantly. If you want to switch from OpenAI (`ChatOpenAI`) to Anthropic (`ChatAnthropic`), you just change that single block in the pipe.\n\n#### C. Out-of-the-Box Production Features\nBy chaining components with `|`, you automatically inherit advanced features for the *entire* chain without writing extra code:\n*   **Streaming:** You can call `.stream()` on the final chain, and it will stream tokens from the LLM right through the parser.\n*   **Async Support:** You instantly get `.ainvoke()` for asynchronous applications (e.g., FastAPI).\n*   **Batching:** You can pass a list of inputs to `.batch()` to process multiple requests concurrently.\n\n---\n\n### 3. Practical Example\n\nLet\u2019s look at a complete example of building a simple \"Joke Generator\" chain using LCEL and the pipe operator.\n\n```python\nfrom langchain_core.output_parse",
+            "answer_length": 3000,
+            "latency_ms": 4753.6,
+            "status": "passed"
+        }
+    ]
+}

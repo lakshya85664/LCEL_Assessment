@@ -1,0 +1,6 @@
+{
+  "question": "   Explain   how RunnablePassthrough.assign preserves   original input in LCEL.   ",
+  "normalized_question": "Explain how RunnablePassthrough.assign preserves original input in LCEL.",
+  "word_count": 8,
+  "answer": "`RunnablePassthrough.assign` preserves the original input by taking the incoming dictionary, executing the specified lambda functions or runables to generate *new* key-value pairs, and merging those new keys into the original dictionary. The original input's keys and values remain completely untouched, resulting in an expanded dictionary that contains both the old and new data."
+}

@@ -1,0 +1,30 @@
+{
+    "timestamp": "2026-12-12T14:13:01.337213+00:00",
+    "question": "Explain how LCEL works in LangChain and describe two benefits of using the pipe operator.",
+    "attempts": 4,
+    "error_type": "ModelExecutionError",
+    "error": "Execution failed after 4 attempts.",
+    "individual_errors": [
+        {
+            "attempt": 1,
+            "error_type": "ValueError",
+            "error": "Model output must be a non-empty string."
+        },
+        {
+            "attempt": 2,
+            "error_type": "ValueError",
+            "error": "Model output must be a non-empty string."
+        },
+        {
+            "attempt": 3,
+            "error_type": "ValueError",
+            "error": "Model output must be a non-empty string."
+        },
+        {
+            "attempt": 4,
+            "error_type": "ValueError",
+            "error": "Model output must be a non-empty string."
+        }
+    ],
+    "status": "quarantined"
+}

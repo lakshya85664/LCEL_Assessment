@@ -1,0 +1,10 @@
+
+langchain==1.6.0
+langchain-core==1.9.4
+langchain-google-genai==4.6.0
+pydantic==2.14.4
+python-dotenv
+pytest==9.2.0
+streamlit==1.68.0
+matplotlib
+reportlab
